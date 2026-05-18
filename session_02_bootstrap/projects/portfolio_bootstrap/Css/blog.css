@@ -1,0 +1,110 @@
+/* --- Biến màu sắc & Cấu hình chung --- */
+:root {
+    --primary-color: #0d6efd;
+    --bg-comment: #f8f9fa;
+    --text-dark: #212529;
+    --text-muted: #6c757d;
+    --border-light: #dee2e6;
+    --radius-lg: 1rem;
+    --shadow-sm: 0 .125rem .25rem rgba(0,0,0,.075);
+}
+
+/* --- Khu vực Form bình luận --- */
+.comment-form {
+    border-radius: var(--radius-lg);
+    background-color: #fff;
+    transition: box-shadow 0.3s ease;
+}
+
+.comment-form:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.comment-form .form-control {
+    border: 2px solid var(--border-light);
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.comment-form .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: none;
+}
+
+/* --- Danh sách bình luận --- */
+.comment-item {
+    animation: fadeIn 0.5s ease;
+}
+
+.comment-item img {
+    border: 2px solid #fff;
+    box-shadow: var(--shadow-sm);
+    object-fit: cover;
+}
+
+/* Nội dung khung chat */
+.comment-content .bg-light {
+    background-color: var(--bg-comment) !important;
+    border: 1px solid var(--border-light);
+    border-radius: 15px !important;
+}
+
+/* --- Bình luận lồng nhau (Nested Reply) --- */
+.comment-reply {
+    position: relative;
+}
+
+/* Khung phản hồi của tác giả */
+.comment-reply .bg-light {
+    background-color: #fff !important; /* Đổi màu nền cho khác biệt */
+}
+
+/* Đường kẻ xanh bên trái của phản hồi */
+.comment-reply .shadow-sm.border-start {
+    border-left: 4px solid var(--primary-color) !important;
+}
+
+/* --- Huy hiệu tác giả (Author Badge) --- */
+.author-badge {
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 50px;
+    margin-left: 0.5rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* --- Các nút bấm (Buttons) --- */
+.reply-btn {
+    color: var(--primary-color);
+    transition: transform 0.2s ease;
+}
+
+.reply-btn:hover {
+    color: #0a58ca;
+    transform: scale(1.05);
+}
+
+.bi-heart:hover {
+    color: #dc3545;
+    cursor: pointer;
+}
+
+/* Hiệu ứng xuất hiện */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive cho điện thoại --- */
+@media (max-width: 576px) {
+    .comment-reply {
+        margin-left: 1rem !important; /* Giảm độ thụt lề trên màn hình nhỏ */
+    }
+    .comment-item img {
+        width: 40px;
+        height: 40px;
+    }
+}

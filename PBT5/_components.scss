@@ -1,0 +1,23 @@
+.card{
+
+    background: white;
+    padding: $spacing-md;
+    border-radius: 10px;
+
+    .card-title{
+        color: $text-color;
+    }
+
+    .card-button{
+        background: $primary-color;
+        color: white;
+    }
+
+    &:hover{
+        transform: translateY(-5px);
+    }
+
+    &.featured{
+        border: 2px solid orange;
+    }
+}

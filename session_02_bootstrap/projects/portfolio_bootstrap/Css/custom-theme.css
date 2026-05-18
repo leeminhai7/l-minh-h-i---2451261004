@@ -1,0 +1,48 @@
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Hero background */
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+}
+
+/* Hero image */
+.hero-image-wrapper img {
+    max-width: 350px;
+    border: 6px solid rgba(255,255,255,0.2);
+}
+
+/* Portfolio card hover */
+.portfolio-card {
+    transition: 0.3s;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-10px);
+}
+
+/* Skill card hover */
+.skill-card {
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Contact form */
+.form-control:focus {
+    box-shadow: none;
+    border-color: #0d6efd;
+}
+
+/* Footer social buttons */
+footer .btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

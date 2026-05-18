@@ -1,0 +1,57 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial;
+}
+
+.container{
+    display: grid;
+
+    grid-template-columns: 200px 1fr 200px;
+
+    gap: 20px;
+
+    padding: 20px;
+}
+
+header,
+.hero,
+footer{
+    grid-column: 1 / -1;
+
+    background: black;
+    color: white;
+
+    padding: 30px;
+    text-align: center;
+}
+
+.sidebar{
+    background: lightgray;
+    padding: 20px;
+}
+
+.ads{
+    background: pink;
+    padding: 20px;
+}
+
+.main{
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.product{
+    background: lightblue;
+
+    padding: 50px 20px;
+
+    text-align: center;
+}

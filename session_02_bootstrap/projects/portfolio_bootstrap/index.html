@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Cá Nhân - Lê Minh Hải</title>
+
+    <link rel="stylesheet" href="css/blog.css">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Định nghĩa các biến CSS để khớp với file blog.css của bạn */
+        :root {
+            --accent-color: #0d6efd;
+            --accent-hover: #0a58ca;
+            --accent-light: rgba(13, 110, 253, 0.1);
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --text-muted: #6c757d;
+            --border-color: #dee2e6;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e9ecef;
+            --shadow-sm: 0 .125rem .25rem rgba(0,0,0,.075);
+            --shadow-lg: 0 1rem 3rem rgba(0,0,0,.175);
+            --transition-normal: 0.3s ease;
+            --transition-fast: 0.15s ease;
+            --border-radius: 0.375rem;
+            --border-radius-lg: 0.5rem;
+            --border-radius-full: 50rem;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            padding-top: 70px; /* Tránh bị che bởi Navbar fixed */
+            background-color: #fff;
+            color: var(--text-primary);
+        }
+
+        /* Chèn thêm các đoạn CSS quan trọng từ file bạn gửi để đảm bảo hiển thị */
+        .comment-reply {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+        .author-badge {
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--border-radius-full);
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .comment-item img {
+            border: 2px solid var(--border-color);
+            object-fit: cover;
+        }
+        .comment-content .bg-light {
+            background-color: var(--bg-secondary) !important;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+    <!-- Gắn file CSS ngoài của bạn -->
+    <link rel="stylesheet" href="css/blog.css">
+</head>
+<body>
+
+    <!-- 1. Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">MinhHai</span>.Dev
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link active bg-primary text-white rounded px-3" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Liên hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Blog Header -->
+    <header class="blog-header py-5 mb-5 shadow-sm text-white">
+        <div class="container py-4">
+            <h1 class="display-4 fw-bold">Bài Viết & Chia Sẻ</h1>
+            <p class="lead opacity-75">Hành trình học tập và phát triển tại Đại Học Thủy Lợi</p>
+        </div>
+    </header>
+
+    <!-- 3. Main Content -->
+    <main class="container">
+        <div class="row g-5">
+            <!-- Cột trái: Danh sách bài viết & Bình luận -->
+            <div class="col-lg-8">
+                
+                <!-- Khu vực bài viết (Ví dụ) -->
+                <article class="featured-post mb-5 card border-0 shadow-sm overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200" class="card-img-top" alt="Code">
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary mb-2">Công nghệ</span>
+                        <h2 class="fw-bold">Lộ trình học Web cho sinh viên lớp 66TTNT2</h2>
+                        <p class="text-muted">Chia sẻ những kiến thức cơ bản về HTML, CSS và Bootstrap giúp bạn bắt đầu dự án đầu tay...</p>
+                    </div>
+                </article>
+
+                <hr class="my-5">
+
+                <!-- 4. Comment Section (Exercise 2.3) -->
+                <section id="comments" class="pb-5">
+                    <h3 class="fw-bold mb-4">Bình luận (3)</h3>
+
+                    <!-- Form gửi bình luận -->
+                    <div class="card border-0 shadow-sm mb-5 comment-form">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3">Gửi bình luận của bạn</h5>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" placeholder="Tên của bạn" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="email" class="form-control" placeholder="Email (hải.lê@tlu.edu.vn)" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea class="form-control" rows="4" placeholder="Nhập nội dung..." required></textarea>
+                                    </div>
+                                    <div class="col-12 text-end">
+                                        <button type="submit" class="btn btn-primary px-4 fw-bold shadow">Đăng bình luận</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách bình luận mẫu -->
+                    <div class="comments-list">
+                        <!-- Bình luận cha -->
+                        <div class="comment-item d-flex gap-3 mb-4">
+                            <img src="https://picsum.photos/100/100?random=1" class="rounded-circle shadow-sm" width="50" height="50">
+                            <div class="flex-grow-1">
+                                <div class="comment-content p-3 rounded-3 bg-light">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">Nguyễn Văn An</h6>
+                                        <small class="text-muted">2 giờ trước</small>
+                                    </div>
+                                    <p class="mb-0 small text-secondary">Hướng dẫn rất dễ hiểu, mình đã làm được giao diện Portfolio đầu tiên!</p>
+                                </div>
+                                <div class="mt-2">
+                                    <button class="btn btn-sm btn-link text-decoration-none p-0 me-3 fw-bold">Phản hồi</button>
+                                    <button class="btn btn-sm btn-link text-muted text-decoration-none p-0"><i class="bi bi-heart"></i></button>
+                                </div>
+
+                                <!-- Bình luận lồng nhau (Nested Reply) -->
+                                <div class="comment-reply">
+                                    <div class="d-flex gap-3">
+                                        <img src="https://picsum.photos/100/100?random=2" class="rounded-circle shadow-sm" width="40" height="40">
+                                        <div class="flex-grow-1">
+                                            <div class="comment-content p-3 rounded-3 bg-light">
+                                                <div class="d-flex justify-content-between">
+                                                    <h6 class="fw-bold mb-1 text-primary">Lê Minh Hải <span class="author-badge">Tác giả</span></h6>
+                                                    <small class="text-muted">1 giờ trước</small>
+                                                </div>
+                                                <p class="mb-0 small text-secondary">Cảm ơn An! Chúc bạn tiếp tục tiến bộ nhé.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Cột phải (Sidebar) -->
+            <aside class="col-lg-4">
+                <div class="sidebar-widget p-4 bg-light rounded shadow-sm">
+                    <h5 class="fw-bold mb-3">Tìm kiếm</h5>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Tìm bài viết...">
+                        <button class="btn btn-primary"><i class="bi bi-search"></i></button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 5. Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Lê Minh Hải. Sinh viên lớp 66TTNT2 TLU.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
