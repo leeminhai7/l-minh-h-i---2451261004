@@ -1,0 +1,222 @@
+Phần A:
+Câu A1:
+Đoạn 1
+console.log(x);
+var x = 5;
+
+Kết quả:
+undefined
+
+Giải thích:
+var bị hoisting (đưa lên đầu).
+JS hiểu như:
+var x;
+console.log(x);
+x = 5;
+
+Đoạn 2
+console.log(y);
+let y = 10;
+
+Kết quả:
+ReferenceError
+
+Giải thích:
+let cũng hoisting nhưng nằm trong Temporal Dead Zone (TDZ).
+Không được dùng trước khi khai báo.
+
+Đoạn 3
+const z = 15;
+z = 20;
+console.log(z);
+
+Kết quả:
+TypeError
+
+Giải thích:
+const không cho gán lại giá trị.
+Đoạn 4
+const arr = [1, 2, 3];
+arr.push(4);
+console.log(arr);
+
+Kết quả:
+[1,2,3,4]
+
+Giải thích:
+const không đổi địa chỉ mảng.
+Nhưng vẫn sửa được bên trong mảng.
+Đoạn 5
+let a = 1;
+{
+    let a = 2;
+    console.log("Trong block:", a);
+}
+console.log("Ngoài block:", a);
+
+Kết quả:
+Trong block: 2
+Ngoài block: 1
+
+Giải thích:
+let có phạm vi block { }.
+
+Câu A2 — Data Types & Coercion
+console.log(typeof null);
+Kết quả:
+object
+console.log(typeof undefined);
+
+Kết quả:
+undefined
+console.log(typeof NaN);
+
+Kết quả:
+number
+console.log("5" + 3);
+
+Kết quả:
+"53"
+console.log("5" - 3);
+
+Kết quả:
+2
+console.log("5" * "3");
+
+Kết quả:
+15
+console.log(true + true);
+
+Kết quả:
+2
+console.log([] + []);
+
+Kết quả:
+""
+console.log([] + {});
+
+Kết quả:
+"[object Object]"
+console.log({} + []);
+
+Kết quả:
+0
+Giải thích "5" + 3 và "5" - 3
+"5" + 3
+Có chuỗi nên JS nối chuỗi.
+Thành:
+"53"
+"5" - 3
+Dấu - chỉ làm toán số.
+JS ép "5" thành số 5.
+Thành:
+2
+
+Câu A3 
+→ true
+→ false
+→ true
+→ false
+→ false
+→ true
+→ false
+→ true
+
+Nên dùng ===
+Vì:
+
+So sánh luôn cả:
+giá trị
+kiểu dữ liệu
+Tránh lỗi ép kiểu khó hiểu.
+
+Câu A4 
+Các giá trị Falsy trong JS
+false
+0
+-0
+0n
+""
+null
+undefined
+NaN
+
+Dự đoán
+if ("0")
+→ In "A"
+
+if ("")
+→ Không in
+
+if ([])
+→ In "C"
+
+if ({})
+→ In "D"
+
+if (null)
+→ Không in
+
+if (0)
+→ Không in
+
+if (-1)
+→ In "G"
+
+if (" ")
+→ In "H"
+
+(vì có khoảng trắng nên không phải chuỗi rỗng)
+
+Câu A5 
+Cách 1
+var greeting = `Xin chào ${name}! Bạn ${age} tuổi.`;
+
+Cách 2
+var url = `https://api.example.com/users/${userId}/orders?page=${page}`;
+
+Cách 3
+var html = `
+<div class="card">
+    <h2>${title}</h2>
+    <p>${description}</p>
+    <span>Giá: ${price}đ</span>
+</div>`;
+
+Phần C:
+Câu C1:
+Lỗi 1
+if (giaSauGiam = 0)
+Sai:
+dùng =
+Đúng:
+if (giaSauGiam === 0)
+
+Lỗi 2
+"100000"
+Là string.
+Nên:
+Number(giaBan)
+
+Lỗi 3
+Thiếu ;
+
+Lỗi 4
+Không kiểm tra giaBan có phải số không.
+
+Lỗi 5
+for (var i = 0; i < 5; i++)
+
+var không có block scope.
+
+Sau 1 giây:
+
+Item 5
+Item 5
+Item 5
+Sửa bằng let
+for (let i = 0; i < 5; i++) {
+    setTimeout(function() {
+        console.log("Item " + i)
+    }, 1000)
+}
