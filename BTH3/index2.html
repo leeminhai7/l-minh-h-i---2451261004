@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý công việc cá nhân</title>
+    <!-- Kiểm tra kỹ tên file style2.css ở đây -->
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <div class="khung-chinh">
+        <h1 style="text-align: center;">SỔ TAY CÔNG VIỆC</h1>
+
+        <!-- Khu vực thống kê -->
+        <div class="thong-ke">
+            <button id="btnMoForm">+ Thêm việc mới</button>
+            <p>
+                Tổng cộng: <b id="txtTong">0</b> | 
+                Đã xong: <b id="txtXong" style="color: green;">0</b> | 
+                Chưa xong: <b id="txtChuaXong" style="color: red;">0</b>
+            </p>
+        </div>
+
+        <!-- Thông báo nhỏ -->
+        <div id="thongBao" class="thong-bao"></div>
+
+        <hr>
+
+        <!-- Danh sách hiển thị -->
+        <div id="danhSachViec">
+            <!-- Công việc sẽ hiện ở đây -->
+        </div>
+    </div>
+
+    <!-- Popup nhập liệu -->
+    <div id="khungPopup" class="popup">
+        <div class="noi-dung-popup">
+            <h2 id="tieuDeForm">Thêm Công Việc</h2>
+            <form id="formViec">
+                <input type="hidden" id="viTriSua">
+
+                <p>Tên công việc:<br>
+                    <input type="text" id="inpTen" style="width: 95%;">
+                </p>
+                <p>Mô tả:<br>
+                    <textarea id="inpMoTa" style="width: 95%; height: 50px;"></textarea>
+                </p>
+                <p>Hạn chót: <input type="date" id="inpHan"></p>
+                <p>Ưu tiên: 
+                    <select id="inpUuTien">
+                        <option value="Thấp">Thấp</option>
+                        <option value="Trung bình">Trung bình</option>
+                        <option value="Cao">Cao</option>
+                    </select>
+                </p>
+
+                <div style="text-align: right;">
+                    <button type="submit" class="btn-luu">Lưu Lại</button>
+                    <button type="button" id="btnHuy" class="btn-huy">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script2.js"></script>
+</body>
+</html>
