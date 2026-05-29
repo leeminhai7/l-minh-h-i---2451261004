@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>User Directory</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>User Directory</h1>
+
+    <input type="text"
+        id="searchInput"
+        placeholder="Search user...">
+
+    <form id="userForm">
+
+        <input type="text"
+            id="name"
+            placeholder="Name"
+            required>
+
+        <input type="email"
+            id="email"
+            placeholder="Email"
+            required>
+
+        <button type="submit">
+            Save User
+        </button>
+
+    </form>
+
+    <div id="loading"></div>
+
+    <div id="userList"></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
