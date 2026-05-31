@@ -1,0 +1,28 @@
+.footer{
+    background:var(--color-dark);
+    color:white;
+    padding:50px 10% 20px;
+}
+
+.footer-content{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:20px;
+    text-align:center;
+}
+
+.social-links a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    transition:0.3s;
+}
+
+.social-links a:hover{
+    color:var(--color-primary);
+}
+
+.footer-bottom{
+    margin-top:30px;
+    text-align:center;
+}
